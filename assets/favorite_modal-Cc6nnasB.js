@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime-QTnfLwEv.js";import{t}from"./vendor-eN7fkcT1.js";import{t as n}from"./notifier-BTcOYbl6.js";import{r}from"./exercise_modal-DUlEdiW9.js";var i=e(t(),1),a=`favorites`,o=document.querySelector(`.favorites-list`),s=document.querySelector(`.empty-text-container`),c=document.querySelectorAll(`button[data-btn="trash"]`),l={itemsPerPage:8,visiblePages:3,centerAlign:!0},u=document.getElementById(`tui-pagination-container`),d=new i.default(u,l),f={page:1,limit:8},p;function m(){let e=JSON.parse(localStorage.getItem(a))||[];p=e;let t=window.innerWidth;d.reset(e.length),t<768&&e.length>f.limit&&(u.style.display=`flex`,e=e.slice(0,f.limit)),h(e)}d.on(`afterMove`,e=>{f.page=e.page;let t=f.limit*f.page,n=t-f.limit;h(p.slice(n,t))});function h(e){s.style.display=`none`,o.innerHTML=e.map(_).join(``),c=document.querySelectorAll(`button[data-btn="trash"]`);for(let e of c)e.addEventListener(`click`,v);e.length||(s.style.display=`flex`,o.style.display=`none`,u.style.display=`none`)}function g(e){return e.charAt(0).toUpperCase()+e.slice(1)}var _=({_id:e,name:t,burnedCalories:n,bodyPart:r,target:i,time:a})=>`<li class="favorites-list-item" tabindex="0">
+import{n as e,r as t}from"./rolldown-runtime-QTnfLwEv.js";import{t as n}from"./vendor-BA4saagc.js";import{t as r}from"./notifier-BHKKT63_.js";import{r as i}from"./exercise_modal-LVwRGFAi.js";var a=e({containerForTextOfEmptyList:()=>l,deleteExercise:()=>b,renderFavorites:()=>g,ulFavList:()=>c}),o=t(n(),1),s=`favorites`,c=document.querySelector(`.favorites-list`),l=document.querySelector(`.empty-text-container`),u=document.querySelectorAll(`button[data-btn="trash"]`),d={itemsPerPage:8,visiblePages:3,centerAlign:!0},f=document.getElementById(`tui-pagination-container`),p=new o.default(f,d),m={page:1,limit:8},h;function g(){let e=JSON.parse(localStorage.getItem(s))||[];h=e;let t=window.innerWidth;p.reset(e.length),t<768&&e.length>m.limit&&(f.style.display=`flex`,e=e.slice(0,m.limit)),_(e)}p.on(`afterMove`,e=>{m.page=e.page;let t=m.limit*m.page,n=t-m.limit;_(h.slice(n,t))});function _(e){l.style.display=`none`,c.innerHTML=e.map(y).join(``),u=document.querySelectorAll(`button[data-btn="trash"]`);for(let e of u)e.addEventListener(`click`,b);e.length||(l.style.display=`flex`,c.style.display=`none`,f.style.display=`none`)}function v(e){return e.charAt(0).toUpperCase()+e.slice(1)}var y=({_id:e,name:t,burnedCalories:n,bodyPart:r,target:i,time:a})=>`<li class="favorites-list-item" tabindex="0">
     <div class="favorites-card-header">
       <div class="favorites-oval">
         <span>WORKOUT</span>
@@ -22,7 +22,7 @@ import{r as e}from"./rolldown-runtime-QTnfLwEv.js";import{t}from"./vendor-eN7fkc
         <path d="M15.8446 7.30102C16.7562 7.30102 17.4951 6.56206 17.4951 5.65051C17.4951 4.73896 16.7562 4 15.8446 4C14.9331 4 14.1941 4.73896 14.1941 5.65051C14.1941 6.56206 14.9331 7.30102 15.8446 7.30102Z" fill="#F6F6F6"/>
       </svg>
 
-      <h3 class="favorites-list-text">${g(t)}</h3>
+      <h3 class="favorites-list-text">${v(t)}</h3>
     </div>
 
     <ul class="favorites-card-text-list">
@@ -33,15 +33,15 @@ import{r as e}from"./rolldown-runtime-QTnfLwEv.js";import{t}from"./vendor-eN7fkc
 
       <li class="favorites-card-text-item">
           <h4 class="favorites-card-text-title">Body part:</h4>
-          <p class="favorites-card-text-block">${g(r)}</p>
+          <p class="favorites-card-text-block">${v(r)}</p>
       </li>
 
       <li class="favorites-card-text-item">
           <h4 class="favorites-card-text-title">Target:</h4>
-          <p class="favorites-card-text-block">${g(i)}</p>
+          <p class="favorites-card-text-block">${v(i)}</p>
       </li>
     </ul>
-  </li>`;m(),o.addEventListener(`click`,w);function v(e){let t=e.target;if(t){let e=t.dataset.id,n=(JSON.parse(localStorage.getItem(a))||[]).filter(t=>t._id!==e);localStorage.setItem(a,JSON.stringify(n)),m()}}document.querySelector(`.modal-favorite`);var y=document.querySelector(`.close-modal-btn`),b=document.querySelector(`.add-favorite-btn`),x=document.querySelector(`.give-rating-btn`),S=document.querySelector(`.backdrop-favorite`);document.querySelector(`.loader-favorites`);var C={};function w(e){if(!e.target&&!e.target.classList.contains(`favorites-list-button`)&&!e.target.closest(`.favorites-list-button`).classList.contains(`favorites-list-button`))return;let t;try{t=e.target.closest(`.favorites-list-button`).dataset.id}catch{t=``}t&&(E(),k(t),document.addEventListener(`keydown`,T),S.addEventListener(`click`,T))}function T(e){!e.target.classList.contains(`backdrop-favorite`)&&!e.target.classList.contains(`close-modal-btn`)&&!e.target.closest(`.close-modal-btn`)&&e.code!==`Escape`&&!S.classList.contains(`visually-hidden`)||(S.classList.add(`visually-hidden`),document.removeEventListener(`keydown`,T),S.removeEventListener(`click`,T))}function E(){document.querySelector(`.backdrop-favorite`).classList.remove(`visually-hidden`),document.querySelector(`.modal-favorite`).innerHTML=`<div class="loader-favorite"></div>`,document.querySelector(`.loader-favorite`).style.display=`block`}function D(e){let t=e.target.dataset.id,r=(JSON.parse(localStorage.getItem(`favorites`))||[]).filter(e=>e._id!==t);localStorage.setItem(`favorites`,JSON.stringify(r)),n.success(`The exercise has been removed from your favorites list`),m(),y.click()}function O(e){if(e){let t,n=e;return t=(JSON.parse(localStorage.getItem(`favorites`))||[]).filter(e=>e._id===n),t.length?(C=t[0],C):!1}}function k(e){let t=O(e);t&&A(t)}function A(e){document.querySelector(`.modal-favorite`).innerHTML=N(e),y=document.querySelector(`.close-modal-btn`),y.addEventListener(`click`,T),b=document.querySelector(`.add-favorite-btn`),b.addEventListener(`click`,D),x=document.querySelector(`.give-rating-btn`),x.addEventListener(`click`,j)}function j(e){document.querySelector(`.backdrop-favorite`).classList.add(`visually-hidden`),r(document.querySelector(`.backdrop-favorite`),e)}function M(e){return e.charAt(0).toUpperCase()+e.slice(1)}function N({_id:e,bodyPart:t,equipment:n,gifUrl:r,name:i,target:a,description:o,rating:s,burnedCalories:c,time:l,popularity:u,isFavorite:d}){let f=5,p=Number(s.toFixed());f-=p;let m=`<r class="star-1"/>`.repeat(p).concat(`<r class="star-0"/>`.repeat(f));return`<div class="modal-description-container">
+  </li>`;g(),c.addEventListener(`click`,D);function b(e){let t=e.target;if(t){let e=t.dataset.id,n=(JSON.parse(localStorage.getItem(s))||[]).filter(t=>t._id!==e);localStorage.setItem(s,JSON.stringify(n)),g()}}var x=e({closeFavoriteModalHandler:()=>O,openModalFavoritesHandler:()=>D});document.querySelector(`.modal-favorite`);var S=document.querySelector(`.close-modal-btn`),C=document.querySelector(`.add-favorite-btn`),w=document.querySelector(`.give-rating-btn`),T=document.querySelector(`.backdrop-favorite`);document.querySelector(`.loader-favorites`);var E={};function D(e){if(!e.target&&!e.target.classList.contains(`favorites-list-button`)&&!e.target.closest(`.favorites-list-button`).classList.contains(`favorites-list-button`))return;let t;try{t=e.target.closest(`.favorites-list-button`).dataset.id}catch{t=``}t&&(k(),M(t),document.addEventListener(`keydown`,O),T.addEventListener(`click`,O))}function O(e){!e.target.classList.contains(`backdrop-favorite`)&&!e.target.classList.contains(`close-modal-btn`)&&!e.target.closest(`.close-modal-btn`)&&e.code!==`Escape`&&!T.classList.contains(`visually-hidden`)||(T.classList.add(`visually-hidden`),document.removeEventListener(`keydown`,O),T.removeEventListener(`click`,O))}function k(){document.querySelector(`.backdrop-favorite`).classList.remove(`visually-hidden`),document.querySelector(`.modal-favorite`).innerHTML=`<div class="loader-favorite"></div>`,document.querySelector(`.loader-favorite`).style.display=`block`}function A(e){let t=e.target.dataset.id,n=(JSON.parse(localStorage.getItem(`favorites`))||[]).filter(e=>e._id!==t);localStorage.setItem(`favorites`,JSON.stringify(n)),r.success(`The exercise has been removed from your favorites list`),g(),S.click()}function j(e){if(e){let t,n=e;return t=(JSON.parse(localStorage.getItem(`favorites`))||[]).filter(e=>e._id===n),t.length?(E=t[0],E):!1}}function M(e){let t=j(e);t&&N(t)}function N(e){document.querySelector(`.modal-favorite`).innerHTML=I(e),S=document.querySelector(`.close-modal-btn`),S.addEventListener(`click`,O),C=document.querySelector(`.add-favorite-btn`),C.addEventListener(`click`,A),w=document.querySelector(`.give-rating-btn`),w.addEventListener(`click`,P)}function P(e){document.querySelector(`.backdrop-favorite`).classList.add(`visually-hidden`),i(document.querySelector(`.backdrop-favorite`),e)}function F(e){return e.charAt(0).toUpperCase()+e.slice(1)}function I({_id:e,bodyPart:t,equipment:n,gifUrl:r,name:i,target:a,description:o,rating:s,burnedCalories:c,time:l,popularity:u,isFavorite:d}){let f=5,p=Number(s.toFixed());f-=p;let m=`<r class="star-1"/>`.repeat(p).concat(`<r class="star-0"/>`.repeat(f));return`<div class="modal-description-container">
       <button class="close-modal-btn" title="Close window">
         <svg class="close-modal-icon"  width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12.8332 1.16666L1.1665 12.8333M1.1665 1.16666L12.8332 12.8333" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -79,15 +79,15 @@ import{r as e}from"./rolldown-runtime-QTnfLwEv.js";import{t}from"./vendor-eN7fkc
         <ul class="description-list">
           <li class="description-item">
             <p>Target</p>
-            <span>${M(a)}</span>
+            <span>${F(a)}</span>
           </li>
           <li class="description-item">
             <p>Body Part</p>
-            <span>${M(t)}</span>
+            <span>${F(t)}</span>
           </li>
           <li class="description-item">
             <p>Equipment</p>
-            <span>${M(n)}</span>
+            <span>${F(n)}</span>
           </li>
           <li class="description-item">
             <p>Popular</p>
@@ -111,5 +111,5 @@ import{r as e}from"./rolldown-runtime-QTnfLwEv.js";import{t}from"./vendor-eN7fkc
           </button>
         </div>
       </div>
-    </div>`}export{T as closeFavoriteModalHandler,o as i,v as n,w as openModalFavoritesHandler,m as r,s as t};
-//# sourceMappingURL=favorite_modal-CvvFKAVI.js.map
+    </div>`}export{a as n,x as t};
+//# sourceMappingURL=favorite_modal-Cc6nnasB.js.map
